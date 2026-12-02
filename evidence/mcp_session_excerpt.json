@@ -1,0 +1,41 @@
+{
+  "source": "Goose saved session",
+  "session_id": "20261201_2",
+  "user_message_id": 22971,
+  "tool_request_message_id": 23055,
+  "tool_response_message_id": 23056,
+  "model": "deepseek-v4.1-flash",
+  "user_query": "Оцени доверительные интервалы для фита среза в максимуме PBIAn2",
+  "tool_call": {
+    "name": "slice-bootstrap-mcp__bootstrap_slice_fit",
+    "arguments": {
+      "data_file": "results/spectra/slices/PBIAn2_300719s1_exp2_slice_max.csv",
+      "fit_file": "results/fits/1d/PBIAn2_300719s1_exp2_slice_max_v2/cobyla_xyz_v4/cobyla_best_spectrum.npz",
+      "parameters_file": "results/fits/1d/PBIAn2_300719s1_exp2_slice_max_v2/bootstrap_parameters.json",
+      "vary": {
+        "g_iso": true,
+        "D": true,
+        "E": true,
+        "gauss": true,
+        "pop_x": true,
+        "pop_y": true
+      },
+      "n_bootstrap": 100,
+      "budget": 60,
+      "seed": 42
+    }
+  },
+  "tool_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"output\": \"results/fits/1d/PBIAn2_300719s1_exp2_slice_max_v2/bootstrap_parameters_bootstrap.json\",\n  \"table\": \"Параметр : значение фита : доверительный интервал\\ng_iso : 2.01194361636 : [2.01165767, 2.01228726]\\nD : 1093395128.23 : [1.09088861e+09, 1.09556943e+09]\\nE : 117536251.767 : [115807609, 118547754]\\nham_strain : 0 : —\\ngauss : 0.00120187561525 : [0.00102317919, 0.00123469102]\\nlorentz : 0 : —\\npop_x : 0.551269339397 : [0.547607751, 0.565936035]\\npop_y : 0.448730660603 : [0.434063965, 0.452392249]\\npop_z : 0 : —\\nfreq : 9738438740 : —\\ntemperature : 79.963 : —\\nbasis : xyz : —\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "output": "results/fits/1d/PBIAn2_300719s1_exp2_slice_max_v2/bootstrap_parameters_bootstrap.json",
+      "table": "Параметр : значение фита : доверительный интервал\ng_iso : 2.01194361636 : [2.01165767, 2.01228726]\nD : 1093395128.23 : [1.09088861e+09, 1.09556943e+09]\nE : 117536251.767 : [115807609, 118547754]\nham_strain : 0 : —\ngauss : 0.00120187561525 : [0.00102317919, 0.00123469102]\nlorentz : 0 : —\npop_x : 0.551269339397 : [0.547607751, 0.565936035]\npop_y : 0.448730660603 : [0.434063965, 0.452392249]\npop_z : 0 : —\nfreq : 9738438740 : —\ntemperature : 79.963 : —\nbasis : xyz : —"
+    },
+    "isError": false
+  }
+}

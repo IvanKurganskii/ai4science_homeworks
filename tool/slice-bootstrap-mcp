@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+agent_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$agent_dir/.venv/bin/python" "$agent_dir/src/slice-bootstrap_mcp.py" "$@"
