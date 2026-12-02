@@ -2,6 +2,8 @@
 
 Проект — оценка параметров спектров ВР ЭПР и их неопределённости.
 Рабочий репозиторий проекта — https://github.com/IvanKurganskii/ai4science_TREPR_agent.
+Репозиторий сдачи — [ai4science_homeworks](https://github.com/IvanKurganskii/ai4science_homeworks),
+метка — [hw3](https://github.com/IvanKurganskii/ai4science_homeworks/tree/hw3).
 
 ## 1. Потребность и инструмент
 
@@ -213,7 +215,7 @@ bash scenario/run_scenario.sh
 ```
 
 Пользователь отсоединился от tmux и сохранил состояние до отключения и после
-повторного подключения в [scan.md](scan.md). Промежуточная проверка
+повторного подключения в [scan.md](scenario/scan.md). Промежуточная проверка
 [evidence/tmux_disconnect.txt](evidence/tmux_disconnect.txt) подтвердила существование
 `hw3` без отметки `attached`. После возвращения пользователь сохранил вывод:
 
@@ -264,10 +266,13 @@ ai4science
 ```
 
 Затем передать запрос из раздела 2. Для повторения самого расчёта без модели
-из корня `my_project` выполнить:
+сначала из корня пакета сдачи запомнить путь к модулю и перейти в полный
+рабочий проект. Ниже он находится в соседнем каталоге `my_project`:
 
 ```bash
-../.mars_env/bin/python tool/slice-bootstrap_mcp.py --run <<'JSON'
+MCP_SCRIPT="$PWD/tool/slice-bootstrap_mcp.py"
+cd ../my_project
+../.mars_env/bin/python "$MCP_SCRIPT" --run <<'JSON'
 {
   "data_file": "results/spectra/slices/PBIAn2_300719s1_exp2_slice_max.csv",
   "fit_file": "results/fits/1d/PBIAn2_300719s1_exp2_slice_max_v2/cobyla_xyz_v4/cobyla_best_spectrum.npz",
@@ -306,7 +311,7 @@ MODEL=deepseek MAX_ROUNDS=3 bash scenario/run_scenario.sh
 рабочей копии скрипт сообщит, что сценарий уже завершён.
 На другой машине нужно настроить пути в `MARS_ENV_PATH`, лаунчере/рецепте агента и
 командах `scenario/roles/critic.md`: в выполненном прогоне проверки лежали
-в папке `/checks/` вне корня проекта.
+во внешнем каталоге `checks`, вне корня рабочего проекта.
 Код этих проверок приложен в `checks/`; он использует также модули рабочего проекта.
 Число раундов и численные результаты повторного запуска могут отличаться.
 
@@ -320,7 +325,15 @@ MODEL=deepseek MAX_ROUNDS=3 bash scenario/run_scenario.sh
 Самопроверка курса запускает `--selftest` тем же Python, которым вызвана она сама,
 поэтому здесь нужна расчётная среда MaRS. Сам MCP-сервер при работе агента
 запускается отдельно в среде с MCP SDK, а расчёт вызывает через `MARS_ENV_PATH`.
-Вывод команды следует сохранить в `evidence/check_hw3.txt`.
+Проверка выполнена 3 декабря 2026 года, код завершения — **0**:
+
+```text
+пройдено 14 из 14
+```
+
+Полный вывод — [evidence/check_hw3.txt](evidence/check_hw3.txt).
+Это самопроверка структуры пакета и встроенного примера MCP;
+результаты проверок экспериментальных фитов приведены в разделе 3.
 
 ### Окружение
 
